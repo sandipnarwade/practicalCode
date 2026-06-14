@@ -1,0 +1,43 @@
+<div class="container-fluid py-4">
+    <div class="code-wrapper mx-auto">
+        @for (item of codeBlocks; track $index) {
+        <div class="code-card mb-4">
+            <!-- Step Badge + Title -->
+            <div class="step-header mb-3">
+                <span class="step-badge">Step {{ item.step }}</span>
+                <span class="step-title">{{ item.title }}</span>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi {{ getCodeIcon(item.codeType) }} fs-5 code-icon"></i>
+                    <span class="fw-semibold code-type-label">{{ item.codeType.toUpperCase() }}</span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button class="icon-btn" (click)="copyCode(item.code, $index)"
+                        [title]="copiedIndex === $index ? 'Copied!' : 'Copy'">
+                        @if (copiedIndex === $index) {
+                        <i class="bi bi-check-lg text-success"></i>
+                        } @else {
+                        <i class="bi bi-copy"></i>
+                        }
+                    </button>
+                </div>
+            </div>
+
+            <!-- Syntax Highlighted Code -->
+            <pre class="code-pre"><code [class]="'language-' + item.codeType" [innerHTML]="getHighlightedCode(item)"></code></pre>
+
+            <!-- Note -->
+            @if (item.note) {
+            <div class="code-note mt-3">
+                <i class="bi bi-info-circle me-2"></i>
+                <span>{{ item.note }}</span>
+            </div>
+            }
+        </div>
+        }
+    </div>
+</div>
